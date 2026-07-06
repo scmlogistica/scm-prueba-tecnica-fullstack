@@ -50,3 +50,37 @@ JWT firmado con HS256. Secret hardcodeado en `app/auth.py` — solo para esta pr
 `app/auth.py` y el endpoint `/auth/login` están dados como punto de partida — úsalos desde tu frontend tal cual. Si encuentras algo que cambiarías en un sistema real (por ej. el secret hardcodeado), coméntalo en el README de tu entrega y no perdamos tiempo.
 
 El esqueleto es punto de partida, no dogma — toca lo que necesites en lo que sí depende de ti, y justifica decisiones en el README.
+
+## Explicaciones y decisiones :
+
+- filters.py :
+
+Ventajas:
+
+   El swagger documenta automáticamente la firma.
+   El contrato con el frontal o otro sistema de backend sabe exactamente qué enviar.
+   Se valida antes de llegar a la lógica de queries de SQL.
+
+## Tests que hubiera realizado con mas tiempo :
+
+minimo : 
+
+Caso válido
+Operador inexistente
+Intento de SQL Injection
+
+assertions:
+
+devolver 200 (o los Http codes necesários),
+Columna/campo/field no permitido
+Aunque exista en la tabla, si no está en la whitelist:
+
+
+## Decisiones:
+
+contrato tipado mediante Pydantic;
+whitelist explícita de columnas;
+whitelist de operadores;
+máximo de 7 filtros;
+validación específica según el operador (in, like, is null);
+tests
